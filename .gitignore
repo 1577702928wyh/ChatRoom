@@ -10,12 +10,6 @@ Makefile
 *.so
 *.d
 
-# 可执行文件
-server
-client
-chat_server
-chat_client
-
 # IDE / 系统
 .vscode/
 .idea/
