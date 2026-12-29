@@ -1,0 +1,29 @@
+# 构建产物
+build/
+bin/
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+*.o
+*.a
+*.so
+*.d
+
+# 可执行文件
+server
+client
+chat_server
+chat_client
+
+# IDE / 系统
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# 敏感信息
+*.log
+*.env
+config.local.ini
