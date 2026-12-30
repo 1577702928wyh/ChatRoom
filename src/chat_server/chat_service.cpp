@@ -112,12 +112,16 @@ void ChatService::cliet_close_expection(const TcpConnectionPtr &conn)
                 user.setId(it->first);
                 //删除在线用户表中it指向的元素
                 __userConnMap.erase(it);
+                break;
             }
         }
     }
-    //更新用户状态
-    user.setState("offline");
-    _userModel.update_state(user);
+    if(user.getId()!=-1)
+    {
+        //更新用户状态
+        user.setState("offline");
+        _userModel.update_state(user);
+    }
 }
 
 

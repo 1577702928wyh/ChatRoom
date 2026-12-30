@@ -26,6 +26,8 @@ private:
         //用户断开连接
         if(!conn->connected())
         {
+            //获取ChatService的单例对象，调用处理用户异常断线函数
+            ChatService::instance()->cliet_close_expection(conn);
             conn->shutdown();
         }
 
