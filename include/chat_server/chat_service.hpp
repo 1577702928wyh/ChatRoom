@@ -27,6 +27,8 @@ public:
     void login(const TcpConnectionPtr &conn,json &js,Timestamp time);
     //处理注册业务
     void reg(const TcpConnectionPtr &conn,json &js,Timestamp time);
+    //处理客户端异常离线
+    void cliet_close_expection(const TcpConnectionPtr &conn);
     //获取消息对应的处理器
     Handler getHandler(int msgid);
 
