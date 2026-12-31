@@ -31,6 +31,8 @@ public:
     void cliet_close_expection(const TcpConnectionPtr &conn);
     //获取消息对应的处理器
     Handler getHandler(int msgid);
+    //处理客户端传来的一对一聊天请求
+    void one_to_one_chat(const TcpConnectionPtr &conn,json &js,Timestamp time);
 
 private:
     //单例模式

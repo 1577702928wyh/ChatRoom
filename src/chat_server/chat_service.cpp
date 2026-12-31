@@ -123,6 +123,23 @@ void ChatService::cliet_close_expection(const TcpConnectionPtr &conn)
         _userModel.update_state(user);
     }
 }
+//处理客户端一对一通信
+void ChatService::one_to_one_chat(const TcpConnectionPtr &conn,json &js,Timestamp time)
+{
+    int target_id=js["to"].get<int>();
+
+    {
+        lock_guard<mutex> lock(_connMutex);
+        auto it = __userConnMap.find(target_id);
+        //当目标id在线时
+        if(it!=__userConnMap.end())
+        {
+            //服务器转发消息
+            it->second->send(js.dump());
+            return;
+        }
+    }
+}
 
 
 //获取单例对象的接口函数
@@ -138,4 +155,5 @@ ChatService::ChatService()
     //注册消息以及对应的Handler回调操作
     _msgHandlerMap.insert({LOGIN_MSG,bind(&ChatService::login,this,std::placeholders::_1,std::placeholders::_2,std::placeholders::_3)});
     _msgHandlerMap.insert({REG_MSG,bind(&ChatService::reg,this,std::placeholders::_1,std::placeholders::_2,std::placeholders::_3)});
+    _msgHandlerMap.insert({OTO_MSG,bind(&ChatService::one_to_one_chat,this,std::placeholders::_1,std::placeholders::_2,std::placeholders::_3)});
 }
