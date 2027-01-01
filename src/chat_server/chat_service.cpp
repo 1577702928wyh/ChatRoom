@@ -39,7 +39,17 @@ void ChatService::login(const TcpConnectionPtr &conn,json &js,Timestamp time)
             response["id"]=user.getId();
             response["name"]=user.getName();
 
+            //读取用户的离线消息并发给登入用户
+            vector<string> vec=_offlineMsgModel.query(user.getId());
+            if(!vec.empty())
+            {
+                response["offline_msg"]=vec;
+                //读取完用户的离线消息后把服务器中存储的离线消息删除
+                _offlineMsgModel.remove(user.getId());
+            }
+
             conn->send(response.dump());
+
         }
     }
     //用户不存在    
@@ -127,7 +137,6 @@ void ChatService::cliet_close_expection(const TcpConnectionPtr &conn)
 void ChatService::one_to_one_chat(const TcpConnectionPtr &conn,json &js,Timestamp time)
 {
     int target_id=js["to"].get<int>();
-
     {
         lock_guard<mutex> lock(_connMutex);
         auto it = __userConnMap.find(target_id);
@@ -139,6 +148,8 @@ void ChatService::one_to_one_chat(const TcpConnectionPtr &conn,json &js,Timestam
             return;
         }
     }
+    //当目标用户离线时
+    _offlineMsgModel.insert(target_id,js.dump());
 }
 
 

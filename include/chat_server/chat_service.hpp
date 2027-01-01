@@ -8,6 +8,7 @@
 #include "json.hpp"
 #include "user.hpp"
 #include "usermodel.hpp"
+#include "offline_msg_model.hpp"
 #include "public.hpp"
 #include <mutex>
 
@@ -43,6 +44,8 @@ private:
     unordered_map<int,Handler> _msgHandlerMap;
     //数据库操作对象
     UserModel _userModel;
+    //离线消息操作对象
+    OfflineMsgModel _offlineMsgModel;
     //管理存储在线用户的通信连接
     unordered_map<int,TcpConnectionPtr> __userConnMap;
     //定义一把互斥锁，用于确保_userConnMap的线程安全
