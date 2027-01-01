@@ -1,4 +1,5 @@
 #include "chat_service.hpp"
+#include "db.hpp"
 #include <muduo/base/Logging.h>
 
 
@@ -151,8 +152,16 @@ void ChatService::one_to_one_chat(const TcpConnectionPtr &conn,json &js,Timestam
     //当目标用户离线时
     _offlineMsgModel.insert(target_id,js.dump());
 }
-
-
+//解决因服务器异常关闭导致在线用户状态无法正常设置为离线
+void ChatService::reset()
+{
+    char sql[1024]="update users set state='offline' where state='online'";
+    MySQL mysql;
+    if(mysql.Connect())
+    {
+        mysql.update(sql);
+    }
+}
 //获取单例对象的接口函数
 ChatService* ChatService::instance()
 {

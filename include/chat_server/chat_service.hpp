@@ -34,6 +34,8 @@ public:
     Handler getHandler(int msgid);
     //处理客户端传来的一对一聊天请求
     void one_to_one_chat(const TcpConnectionPtr &conn,json &js,Timestamp time);
+    //解决因服务器异常关闭导致在线用户状态无法正常设置为离线
+    void reset();
 
 private:
     //单例模式
